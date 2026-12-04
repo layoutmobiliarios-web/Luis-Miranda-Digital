@@ -155,7 +155,7 @@
         return { node, cx:box.x + box.width / 2, cy:box.y + box.height / 2 };
       }),
     }));
-    let paused = reducedMotion.matches;
+    let paused = false;
     let frame = 0, previous = null, elapsed = 0;
     const paint = (time) => {
       for (const { period, phase, x, y, angle, scale, elements } of motionGroups) {
@@ -195,7 +195,7 @@
       else query.addListener(onChange);
     };
     watch(compactScreen, syncMotion);
-    watch(reducedMotion, () => { paused = reducedMotion.matches; syncMotion(); });
+    watch(reducedMotion, syncMotion);
     syncMotion();
   </script>
 </body>
